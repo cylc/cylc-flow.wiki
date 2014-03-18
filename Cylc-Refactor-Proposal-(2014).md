@@ -1,8 +1,7 @@
-# Cylc Re-factor Proposal (2014)
+# Quick Bullet Points
 
-This document discusses the areas in Cylc that require re-factoring and what we want to achieve in 2014.
-
-## Quick Bullet Points
+Bullet points of areas in Cylc that require re-factoring.
+What can we do in 2014?
 
 Improve efficiency of the scheduler. Reduce CPU usage. Reduce memory footprint. E.g.:
 * Scheduler currently becomes inefficient when a suite has 1500+ tasks.
