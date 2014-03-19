@@ -1,18 +1,19 @@
-# Quick Bullet Points
+Areas in Cylc that can do with a re-factoring.
 
-Bullet points of areas in Cylc that require re-factoring.
-What can we do in 2014?
-
-Improve efficiency of the scheduler. Reduce CPU usage. Reduce memory footprint. E.g.:
+Efficiency of the scheduler. CPU usage. Memory footprint. E.g.:
 * Scheduler currently becomes inefficient when a suite has 1500+ tasks.
 * Reload of a large suite can take a long time, and can use up a lot of memory.
-* Scheduler is still using up a significant amount of CPU on idle.
+  (Stop and restart is faster. How come?)
+* Scheduler uses a significant amount of CPU, even when it should be idle.
+  E.g. When a large suite is stopping, waiting for a single job to complete,
+  scheduler appears to continue to consume CPU.
 * See also #107, #108, #184, #788.
 
-Improve data model and persistent layer. E.g.:
-* Current persistent layer added as an after thought. Hence it does not store everything.
-  * Configuration (history).
-  * Runtime history.
+Data model and persistent layer. E.g.:
+* Current persistent layer added as an after thought.
+  Hence it does not document the suite throughout its lifetime.
+  * Configuration and changes.
+  * Runtime state and changes.
   * User interactions.
   * Everything required for restart.
 * Current data model is difficult to serialise, because it mixes everything together:
@@ -21,17 +22,30 @@ Improve data model and persistent layer. E.g.:
   * Suite configuration.
   * Runtime states.
   * Functional logic.
+* Task proxies are generated classes.
 * Runtime files are not in one place.
-  * It is not obvious to users what they can housekeep and archive.
+  * It is not obvious to users what they can housekeep and/or archive.
 * See also #372, #421, #423, #705. #846, #864, 
 
-Improve communication layer. Improve API for job message, user query and command. E.g.:
-* Current use of Pyro limits what we can do with authentication and authorisation.
-* Moving to a RESTful API via HTTP will allow use of mainstream web technology.
+Communication layer. API for job message, user query and command. E.g.:
+* Current use of Pyro limits what we can do:
+  * Only single passphrase authentication.
+  * Once you are in, you can do everything.
+  * Unable to use mainstream web technology.
 * See also #72, #124, #126, #537
 
-Improve integration with Rose and other 3rd party tool-kits and frameworks. E.g.:
-* Absorb functionalities in `rose suite-run`, `rose suite-hook`, `rose suite-clean`, `rose suite-scan`, etc.
-* Rose Bush in Cylc?
-* Plugins for Rose functionalities in `cylc gui`.
-* Pluggable automatic Rose environment in job scripts. See also #511.
+Job submission. E.g.:
+* Inefficiency host selection via `rose host-select`.
+* Multiple SSH commands to submit jobs to queueing system.
+* Submission output, currently goes to `log/suite/err`, can be lost in the noise.
+* Job directives are not portable between sites.
+
+Integration with Rose and other 3rd party tool-kits and frameworks. E.g.:
+* Rose provides these functionalities, that should probably be part of Cylc?
+  * Suite installation (`rose suite-run`).
+  * Job log management and event handling (`rose suite-hook`).
+  * Suite clean (`rose suite-clean`).
+  * Locate suites on multiple hosts (`rose suite-scan`).
+  * Browser of suite log via HTTP (Rose Bush).
+* Users are unable to call Rose functionalities via `cylc gui`.
+* Users have to hard wire Rose environment in job scripts. See also #511.
