@@ -19,7 +19,8 @@ Data model and persistent layer. E.g.:
   * Configuration and changes.
   * Runtime state and changes.
   * User interactions.
-  * Everything required for restart.
+  * Everything required for restart
+  * Everything required to restart as per the last run i.e. where working copies may have changed in the interim
 * Current data model is difficult to serialise, because it mixes everything together:
   * Site/user configuration.
   * Runtime options.
