@@ -64,6 +64,10 @@ Current use of Pyro limits what we can do:
 * Only single passphrase authentication.
 * Once you are in, you can do everything.
 * Object RPC instead of RESTful API design.
+* There is no clear API to:
+  * send job messages (except via `cylc` command).
+  * send user queries. (A query does not change the suite state.)
+  * send user commands. (A command asks the suite to perform an action.)
 * Unable to use mainstream technology built around the HTTP.
 
 See also
@@ -75,12 +79,17 @@ See also
 ### Job Submission
 
 Inefficiency host selection via `rose host-select`.
+* Multiple SSH commands to multiple hosts or login nodes for every job.
+* While insignificant, time adds up when we start running large number of jobs at the same time,
+  e.g. large ensembles.
 
-Multiple SSH and commands to submit jobs to queueing system.
+Multiple SSH and almost identical commands to submit jobs to queueing system.
+* This may create unnecessary loads to suite hosts and job hosts.
 
 Submission output, currently goes to `log/suite/err`, can be lost in the noise.
 
 Common job directives are not portable between queueing systems on different sites.
+Some users suggest mapping functionalities for common job directives. E.g.:
 * Wall clock time.
 * Number of nodes, processors, cores.
 * Memory usage.
@@ -105,7 +114,8 @@ Rose provides these functionalities, that should probably be part of Cylc?
 * Browser of suite logs via HTTP (Rose Bush).
 
 Users are unable to call Rose functionalities via `cylc gui`.
-* Re-install suite.
+* Restart or reload suite, or re-trigger a task with or without reinstalling configurations
+  for suites and/or applications.
 * Launch `rose config-edit`.
 * Launch Rose Bush.
 
