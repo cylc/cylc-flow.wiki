@@ -100,6 +100,10 @@ It is not easy to archive a single cycle of log files due to the
 * In addition `*.1` to `*.8` are the traditional file extensions for Unix manual pages.
 * It is not easy to compare logs between suites.
 * Submit number not document in job script.
+* Users would find it easier with a hierarchy based on `log/job/$CYCLE/`.
+
+Ditto for items in `work/$TASK.$CYCLE/`.
+* Users would find it easier with a hierarchy based on `work/$CYCLE/$TASK/`.
 
 ### Rose Integration
 
