@@ -21,6 +21,7 @@ See also
 
 Current persistent layer added as an after thought.
 Hence it does not document the suite throughout its lifetime.
+* Environment and changes.
 * Configuration and changes.
 * Runtime state and changes.
 * User interactions.
@@ -28,6 +29,7 @@ Hence it does not document the suite throughout its lifetime.
 
 It is not clear to users what suite items to backup in order to guarantee a good restart.
 Do we need all of these?
+* Suite environment.
 * Suite definition.
 * State file.
 * Suite runtime database.
