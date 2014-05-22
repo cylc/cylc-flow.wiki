@@ -27,6 +27,8 @@ Hence it does not document the suite throughout its lifetime.
 * User interactions.
 * Changes to other items in the suite?
 
+SQLite database can be locked and can cause the suite to die.
+
 It is not clear to users what suite items to backup in order to guarantee a good restart.
 Do we need all of these?
 * Suite environment.
