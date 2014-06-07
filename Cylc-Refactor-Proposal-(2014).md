@@ -7,6 +7,10 @@ Scheduler currently becomes inefficient when a suite has 1500+ tasks.
 Reload of a large suite can take a long time, and can use up a lot of memory.
 (Stop and restart is faster. How come?)
 
+Future task proxies are created up to the run ahead limit,
+but really have no chance of satisfying their prerequisites until much later.
+This takes up memory, and requires more work to negotiate the task pool.
+
 Scheduler uses a significant amount of CPU, even when it should be idle.
 E.g. When a large suite is stopping, waiting for a single job to complete,
 scheduler appears to continue to consume CPU.
@@ -27,7 +31,7 @@ Hence it does not document the suite throughout its lifetime.
 * User interactions.
 * Changes to other items in the suite?
 
-SQLite database can be locked and can cause the suite to die.
+SQLite database can be locked by a reader and can cause the suite to die.
 
 It is not clear to users what suite items to backup in order to guarantee a good restart.
 Do we need all of these?
@@ -45,7 +49,7 @@ Current data model is difficult to serialise, because it mixes everything togeth
 * Runtime states.
 * Functional logic.
 
-(This also causes a lot of unnecessary getting and setting of data.)
+(This also causes much unnecessary getting and setting of data throughout the logic.)
 
 Task proxies are generated classes with various layers of inheritance.
 This is undesirable and restricts names that can be given to tasks.
@@ -91,7 +95,8 @@ Inefficiency host selection via `rose host-select`.
 Multiple SSH and almost identical commands to submit jobs to queueing system.
 * This may create unnecessary loads to suite hosts and job hosts.
 
-Submission output, currently goes to `log/suite/err`, can be lost in the noise.
+Submission error output, currently goes to `log/suite/err`, can be lost in the noise.
+Users are often puzzled when they have a submission failure.
 
 Common job directives are not portable between queueing systems on different sites.
 Some users suggest mapping functionalities for common job directives. E.g.:
@@ -114,12 +119,13 @@ Ditto for items in `work/$TASK.$CYCLE/`.
 
 Rose and other 3rd party tool-kits and frameworks.
 
-Rose provides these functionalities, that should probably be part of Cylc?
+Rose provides these functionalities, which should probably be part of Cylc?
 * Suite installation (`rose suite-run`).
 * Suite host selection (`rose suite-run`, etc).
 * Job log management and event handling (`rose suite-hook`).
 * Suite clean (`rose suite-clean`).
 * Locate suites on multiple hosts (`rose suite-scan`).
+  * `cylc gsummary` works, but `cylc scan` doesn't.
 * Browser of suite logs via HTTP (Rose Bush).
 
 Users are unable to call Rose functionalities via `cylc gui`.
