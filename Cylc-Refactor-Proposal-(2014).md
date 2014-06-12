@@ -76,7 +76,10 @@ Current use of Pyro limits what we can do:
   * send job messages (except via `cylc` command).
   * send user queries. (A query does not change the suite state.)
   * send user commands. (A command asks the suite to perform an action.)
-* Unable to use mainstream technology built around the HTTP.
+* Unable to use mainstream technology built around the HTTP
+  and other more common protocols.
+  * SMTP would be a useful protocol to support,
+    as just about any load-balancing system on any site is able send emails out.
 
 See also
 [#72](https://github.com/cylc/cylc/issues/72),
@@ -85,7 +88,7 @@ See also
 [#537](https://github.com/cylc/cylc/issues/537),
 [#969](https://github.com/cylc/cylc/issues/969).
 
-### Job Submission
+### Job Submission and Management
 
 Inefficiency host selection via `rose host-select`.
 * Multiple SSH commands to multiple hosts or login nodes for every job.
@@ -97,6 +100,7 @@ Multiple SSH and almost identical commands to submit jobs to queueing system.
 
 Submission error output, currently goes to `log/suite/err`, can be lost in the noise.
 Users are often puzzled when they have a submission failure.
+* Similar issue with event hooks.
 
 Common job directives are not portable between queueing systems on different sites.
 Some users suggest mapping functionalities for common job directives. E.g.:
@@ -122,6 +126,8 @@ Rose and other 3rd party tool-kits and frameworks.
 Rose provides these functionalities, which should probably be part of Cylc?
 * Suite installation (`rose suite-run`).
 * Suite host selection (`rose suite-run`, etc).
+  * In the future, provide a way to migrate a suite to a different host,
+    e.g. if current host is scheduled for a reboot in the middle of a run.
 * Job log management and event handling (`rose suite-hook`).
 * Suite clean (`rose suite-clean`).
 * Locate suites on multiple hosts (`rose suite-scan`).
