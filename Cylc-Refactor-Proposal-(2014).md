@@ -86,7 +86,8 @@ See also
 [#124](https://github.com/cylc/cylc/issues/124),
 [#126](https://github.com/cylc/cylc/issues/126),
 [#537](https://github.com/cylc/cylc/issues/537),
-[#969](https://github.com/cylc/cylc/issues/969).
+[#969](https://github.com/cylc/cylc/issues/969),
+[#970](https://github.com/cylc/cylc/issues/970).
 
 ### Job Submission and Management
 
