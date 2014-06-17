@@ -10,6 +10,8 @@ Reload of a large suite can take a long time, and can use up a lot of memory.
 Future task proxies are created up to the run ahead limit,
 but really have no chance of satisfying their prerequisites until much later.
 This takes up memory, and requires more work to negotiate the task pool.
+* Can run ahead be achieved using a simple dependency, where a task
+  is dependent on completion of its N-generation predecessor?
 
 Scheduler uses a significant amount of CPU, even when it should be idle.
 E.g. When a large suite is stopping, waiting for a single job to complete,
@@ -63,7 +65,8 @@ See also
 [#423](https://github.com/cylc/cylc/issues/423),
 [#705](https://github.com/cylc/cylc/issues/705),
 [#846](https://github.com/cylc/cylc/issues/846),
-[#864](https://github.com/cylc/cylc/issues/864).
+[#864](https://github.com/cylc/cylc/issues/864),
+[#975](https://github.com/cylc/cylc/issues/975).
 
 ### Communication Layer
 
