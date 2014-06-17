@@ -10,8 +10,14 @@ Reload of a large suite can take a long time, and can use up a lot of memory.
 Future task proxies are created up to the run ahead limit,
 but really have no chance of satisfying their prerequisites until much later.
 This takes up memory, and requires more work to negotiate the task pool.
-* Can run ahead be achieved using a simple dependency, where a task
-  is dependent on completion of its N-generation predecessor?
+Run ahead is used to address 2 main problems:
+* We don't want to flood the task pool. (Memory used by the suite.)
+* We don't want to flood the disk.
+  (Assuming that most tasks generate some data.)
+* The main usage of run ahead is to address the question of
+  when is it safe to start an install task (or any tasks that eat up lots
+  disk space) for a cycle? Perhaps a simple dependency from such a task
+  on the housekeep task of -N cycles would be sufficient to address the problem?
 
 Scheduler uses a significant amount of CPU, even when it should be idle.
 E.g. When a large suite is stopping, waiting for a single job to complete,
