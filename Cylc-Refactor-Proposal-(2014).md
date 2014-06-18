@@ -28,6 +28,8 @@ Run ahead is used to address 2 main problems:
 Scheduler uses a significant amount of CPU, even when it should be idle.
 E.g. When a large suite is stopping, waiting for a single job to complete,
 scheduler appears to continue to consume CPU.
+* Is it still the case?
+* When the suite is idle, it should use almost no CPU.
 
 See also
 [#107](https://github.com/cylc/cylc/issues/107),
@@ -118,13 +120,6 @@ Submission error output, currently goes to `log/suite/err`, can be lost in the n
 Users are often puzzled when they have a submission failure.
 * Similar issue with event hooks.
 
-Common job directives are not portable between queueing systems on different sites.
-Some users suggest mapping functionalities for common job directives. E.g.:
-* Wall clock time.
-* Number of nodes, processors, cores.
-* Memory usage.
-* Job queues or classes.
-
 It is not easy to archive a single cycle of log files due to the
 `log/job/$TASK.$CYCLE.$SUBMIT_NUM*` naming convention.
 * In addition `*.1` to `*.8` are the traditional file extensions for Unix manual pages.
@@ -148,7 +143,9 @@ Rose provides these functionalities, which should probably be part of Cylc?
 * Suite clean (`rose suite-clean`).
 * Locate suites on multiple hosts (`rose suite-scan`).
   * `cylc gsummary` works, but `cylc scan` doesn't.
+  * Other relevant `cylc` commands, e.g. `gcylc` and `cylc stop` should do the same.
 * Browser of suite logs via HTTP (Rose Bush).
+  * Need a new name. What about `cylc moth` for (*Mo*nitor *T*asks via *H*TTP?)
 
 Users are unable to call Rose functionalities via `cylc gui`.
 * Restart or reload suite, or re-trigger a task with or without reinstalling configurations
