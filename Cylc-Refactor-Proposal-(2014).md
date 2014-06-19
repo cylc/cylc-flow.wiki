@@ -7,24 +7,6 @@ Scheduler currently becomes inefficient when a suite has 1500+ tasks.
 Reload of a large suite can take a long time, and can use up a lot of memory.
 (Stop and restart is faster. How come?)
 
-Future task proxies are created up to the run ahead limit,
-but really have no chance of satisfying their prerequisites until much later.
-This takes up memory, and requires more work to negotiate the task pool.
-Run ahead is used to address 2 main problems:
-* We don't want to flood the task pool. (Memory used by the suite.)
-  * A global fixed size priority queue may be the answer?
-    * Only add more items to the task pool when we can remove some.
-    * Prioritise tasks in earlier cycles (assuming a forward cycling suite).
-      Only consider tasks in the next cycle when tasks in current cycle are all waiting
-      for events.
-    * Prioritise tasks that have long run time or queue time on the load balancing system?
-* We don't want to flood the disk.
-  (Assuming that most tasks generate some data.)
-  * The main usage of run ahead is to address the question of
-    when is it safe to start an install task (or any tasks that eat up lots
-    disk space) for a cycle? Perhaps a simple dependency from such a task
-    on the housekeep task of -N cycles would be sufficient to address the problem?
-
 Scheduler uses a significant amount of CPU, even when it should be idle.
 E.g. When a large suite is stopping, waiting for a single job to complete,
 scheduler appears to continue to consume CPU.
@@ -35,7 +17,8 @@ See also
 [#107](https://github.com/cylc/cylc/issues/107),
 [#108](https://github.com/cylc/cylc/issues/108),
 [#184](https://github.com/cylc/cylc/issues/184),
-[#788](https://github.com/cylc/cylc/issues/788).
+[#788](https://github.com/cylc/cylc/issues/788),
+[#987](https://github.com/cylc/cylc/issues/987).
 
 ###  Data Model and Persistent Layer
 
