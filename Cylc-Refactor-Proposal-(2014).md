@@ -160,7 +160,7 @@ See also [#511](https://github.com/cylc/cylc/issues/511).
 
 Following discussions, we agreed the following:
 
-1. Rose team to investigate how to improve suite runtime performance (CPU usage, memory usage, etc):
+1. Investigate how to improve suite runtime performance (CPU usage, memory usage, etc):
    * Activity can start as soon as possible.
    * Implement performance quick wins. (2014-Q3?)
    * Propose a new and more scalable architecture for the future. (2014-Q3/4?)
@@ -168,7 +168,7 @@ Following discussions, we agreed the following:
      * Boss-worker processes.
      * Functional architecture.
 
-2. Rose team to propose new data model and data persistent layer. (2014-Q3?)
+2. Propose new data model and data persistent layer. (2014-Q3?)
    * Data model will fully document the runtime of a suite.
      * Task and job states.
      * Change to suite.
@@ -178,7 +178,7 @@ Following discussions, we agreed the following:
    * Data model will be memory efficient.
    * Persistent layer will be friendly to write and query.
 
-3. Rose team to propose new communication layer API. (2014-Q3/4 after data model activity?)
+3. Propose new communication layer API. (2014-Q3/4 after data model activity?)
    * RESTful HTTP API.
    * Job message via HTTP POST. Unique one-time authentication token for each job.
    * For those sites that do not allow outward communications from jobs to suites.
@@ -188,14 +188,14 @@ Following discussions, we agreed the following:
      * Require authentication. Use a system based on public/private key pairs?
    * User queries via HTTP GET. (Read-only, no change to suite.)
 
-4. Rose team to propose `log/job/` and `work/` directory restructure before cylc 6. (2014-Q3)
+4. Propose `log/job/` and `work/` directory restructure before cylc 6. (2014-Q3)
    * `log/job/%(cycle)s/%(task)s.%(submit_number)02d%(suffix)s`
    * `work/%(cycle)s/%(task)s/`
 
-5. Rose team to propose changes to job submission log and event hook log locations. (2014-Q3/4)
+5. Propose changes to job submission log and event hook log locations. (2014-Q3/4)
    * With the job logs at the suite host?
 
-6. Rose team to propose changes to migrate `rose suite-hook` and Rose Bush functionalities into cylc.
+6. Propose changes to migrate `rose suite-hook` and Rose Bush functionalities into cylc.
    (2014-Q4)
    * New configurations to ask the suite to pull job logs back from job hosts.
    * New configurations to send email notification on events.
@@ -203,7 +203,7 @@ Following discussions, we agreed the following:
    * Suite to populate job log database table.
    * Rose Bush -> cylc moth? (MOnitor Tasks via HTTP?)
 
-7. Rose team to propose changes to allow `cylc` commands to look for suite in configured suite hosts.
+7. Propose changes to allow `cylc` commands to look for suite in configured suite hosts.
    (2014-Q3/Q4)
 
-8. Rose team migrate `rose suite-run` and `rose suite-clean` functionalities. (2014-Q4-2015?)
+8. Migrate `rose suite-run` and `rose suite-clean` functionalities. (2014-Q4-2015?)
