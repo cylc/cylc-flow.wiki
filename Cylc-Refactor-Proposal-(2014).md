@@ -190,4 +190,4 @@ Following discussions, we agreed the following:
    (2014-Q3/Q4)
    * N.B. `cylc gsummary` already does this.
 
-8. Migrate `rose suite-run` and `rose suite-clean` functionalities. (2014-Q4-2015?)
+8. Migrate `rose suite-run` and `rose suite-clean` functionalities. (2014-Q4/2015?)
