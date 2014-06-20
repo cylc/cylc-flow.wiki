@@ -152,7 +152,7 @@ Following discussions, we agreed the following:
      * Functional architecture.
 
 2. Propose new data model and data persistent layer. (2014-Q3?)
-   * Data model will fully document the runtime of a suite.
+   * Data model will be able to represent and fully document the runtime of a suite.
      * Task and job states.
      * Change to suite.
      * User commands.
@@ -162,7 +162,7 @@ Following discussions, we agreed the following:
    * Persistent layer will be friendly to write and query.
 
 3. Propose new communication layer API. (2014-Q3/4 after data model activity?)
-   * RESTful HTTP API.
+   * RESTful HTTP API, which will allow us to use common web technologies.
    * Job message via HTTP POST. Unique one-time authentication token for each job.
    * For those sites that do not allow outward communications from jobs to suites.
      * Support job message via email.
@@ -188,5 +188,6 @@ Following discussions, we agreed the following:
 
 7. Propose changes to allow `cylc` commands to look for suite in configured suite hosts.
    (2014-Q3/Q4)
+   * N.B. `cylc gsummary` already does this.
 
 8. Migrate `rose suite-run` and `rose suite-clean` functionalities. (2014-Q4-2015?)
