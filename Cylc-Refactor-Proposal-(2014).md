@@ -148,7 +148,7 @@ Following discussions, we agreed the following:
    * Implement performance quick wins. (2014-Q3?)
    * Propose a new and more scalable architecture for the future. (2014-Q3/4?)
      * More event driven.
-     * Boss-worker processes.
+     * ~~Boss-worker processes.~~ DONE (#1012)
      * Functional architecture.
 
 2. Propose new data model and data persistent layer. (2014-Q3?)
