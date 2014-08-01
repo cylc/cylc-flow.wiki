@@ -148,7 +148,7 @@ Following discussions, we agreed the following:
    * Implement performance quick wins. (2014-Q3?)
    * Propose a new and more scalable architecture for the future. (2014-Q3/4?)
      * More event driven.
-     * ~~Boss-worker processes.~~ DONE (#1012)
+     * ~~Boss-worker processes.~~ DONE ([#1012](https://github.com/cylc/cylc/pull/1012))
      * Functional architecture.
 
 2. Propose new data model and data persistent layer. (2014-Q3?)
@@ -174,6 +174,7 @@ Following discussions, we agreed the following:
 4. Propose `log/job/` and `work/` directory restructure before cylc 6. (2014-Q3)
    * `log/job/%(cycle)s/%(task)s.%(submit_number)02d%(suffix)s`
    * `work/%(cycle)s/%(task)s/`
+   * Issue opened at [#991](https://github.com/cylc/cylc/issues/991).
 
 5. Propose changes to job submission log and event hook log locations. (2014-Q3/4)
    * With the job logs at the suite host?
@@ -185,6 +186,9 @@ Following discussions, we agreed the following:
    * New configurations to shut down on events.
    * Suite to populate job log database table.
    * Rose Bush -> cylc moth? (MOnitor Tasks via HTTP?)
+   * Issue opened for hook functionalities at [#992](https://github.com/cylc/cylc/issues/992).
+   * Issue opened for log (and possibly work) prune functionalities
+     at [#994](https://github.com/cylc/cylc/issues/994).
 
 7. Propose changes to allow `cylc` commands to look for suite in configured suite hosts.
    (2014-Q3/Q4)
