@@ -178,6 +178,7 @@ Following discussions, we agreed the following:
 
 5. Propose changes to job submission log and event hook log locations. (2014-Q3/4)
    * With the job logs at the suite host?
+   * Issue opened at [#1051](https://github.com/cylc/cylc/issues/1051).
 
 6. Propose changes to migrate `rose suite-hook` and Rose Bush functionalities into cylc.
    (2014-Q4)
@@ -193,5 +194,6 @@ Following discussions, we agreed the following:
 7. Propose changes to allow `cylc` commands to look for suite in configured suite hosts.
    (2014-Q3/Q4)
    * N.B. `cylc gsummary` already does this.
+   * Issue opened at [#1050](https://github.com/cylc/cylc/issues/1050).
 
 8. Migrate `rose suite-run` and `rose suite-clean` functionalities. (2014-Q4/2015?)
