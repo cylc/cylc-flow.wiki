@@ -197,3 +197,4 @@ Following discussions, we agreed the following:
    * Issue opened at [#1050](https://github.com/cylc/cylc/issues/1050).
 
 8. Migrate `rose suite-run` and `rose suite-clean` functionalities. (2014-Q4/2015?)
+   * See also #402.
