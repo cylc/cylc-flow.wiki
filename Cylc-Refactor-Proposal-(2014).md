@@ -22,8 +22,8 @@ See also
 
 ###  Data Model and Persistent Layer
 
-Current persistent layer added as an after thought.
-Hence it does not document the suite throughout its lifetime.
+Current historical-persistent layer added as an after thought.
+Hence it does not completely document the suite throughout its lifetime.
 * Environment and changes.
 * Configuration and changes.
 * Runtime state and changes.
@@ -171,14 +171,11 @@ Following discussions, we agreed the following:
      * Require authentication. Use a system based on public/private key pairs?
    * User queries via HTTP GET. (Read-only, no change to suite.)
 
-4. Propose `log/job/` and `work/` directory restructure before cylc 6. (2014-Q3)
-   * `log/job/%(cycle)s/%(task)s.%(submit_number)02d%(suffix)s`
-   * `work/%(cycle)s/%(task)s/`
-   * Issue opened at [#991](https://github.com/cylc/cylc/issues/991).
+4. Propose ~~`log/job/` and `work/` directory restructure before cylc 6. (2014-Q3)~~
+   * DONE - see [#991](https://github.com/cylc/cylc/issues/991) and [#1069](https://github.com/cylc/cylc/issues/1069).
 
-5. Propose changes to job submission log and event hook log locations. (2014-Q3/4)
-   * With the job logs at the suite host?
-   * Issue opened at [#1051](https://github.com/cylc/cylc/issues/1051).
+5. Propose ~~changes to job submission log and event hook log locations. (2014-Q3/4)~~
+   * DONE - see [#1051](https://github.com/cylc/cylc/issues/1051), [#1112](https://github.com/cylc/cylc/issues/1112), and [#1115](https://github.com/cylc/cylc/issues/1115)
 
 6. Propose changes to migrate `rose suite-hook` and Rose Bush functionalities into cylc.
    (2014-Q4)
