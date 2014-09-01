@@ -171,10 +171,10 @@ Following discussions, we agreed the following:
      * Require authentication. Use a system based on public/private key pairs?
    * User queries via HTTP GET. (Read-only, no change to suite.)
 
-4. Propose ~~`log/job/` and `work/` directory restructure before cylc 6. (2014-Q3)~~
+4. Propose ~~`log/job/` and `work/` directory restructure before cylc 6.~~ (2014-Q3)
    * DONE - see [#991](https://github.com/cylc/cylc/issues/991) and [#1069](https://github.com/cylc/cylc/issues/1069).
 
-5. Propose ~~changes to job submission log and event hook log locations. (2014-Q3/4)~~
+5. Propose ~~changes to job submission log and event hook log locations.~~ (2014-Q3/4)
    * DONE - see [#1051](https://github.com/cylc/cylc/issues/1051), [#1112](https://github.com/cylc/cylc/issues/1112), and [#1115](https://github.com/cylc/cylc/issues/1115)
 
 6. Propose changes to migrate `rose suite-hook` and Rose Bush functionalities into cylc.
