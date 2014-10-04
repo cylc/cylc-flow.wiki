@@ -99,19 +99,19 @@ Inefficiency host selection via `rose host-select`.
 Multiple SSH and almost identical commands to submit jobs to queueing system.
 * This may create unnecessary loads to suite hosts and job hosts.
 
-~~ Submission error output, currently goes to `log/suite/err`, can be lost in the noise.
-Users are often puzzled when they have a submission failure.
-* Similar issue with event hooks.~~ DONE
+~~Submission error output, currently goes to `log/suite/err`, can be lost in the noise.~~
+~~Users are often puzzled when they have a submission failure.~~
+* ~~Similar issue with event hooks.~~ DONE
 
-~~It is not easy to archive a single cycle of log files due to the
-`log/job/$TASK.$CYCLE.$SUBMIT_NUM*` naming convention.
-* In addition `*.1` to `*.8` are the traditional file extensions for Unix manual pages.
-* It is not easy to compare logs between suites.
-* Submit number not document in job script.
-* Users would find it easier with a hierarchy based on `log/job/$CYCLE/`.
+~~It is not easy to archive a single cycle of log files due to the~~
+~~`log/job/$TASK.$CYCLE.$SUBMIT_NUM*` naming convention.~~
+* ~~In addition `*.1` to `*.8` are the traditional file extensions for Unix manual pages.~~
+* ~~It is not easy to compare logs between suites.~~
+* ~~Submit number not document in job script.~~
+* ~~Users would find it easier with a hierarchy based on `log/job/$CYCLE/`.~~
 
-Ditto for items in `work/$TASK.$CYCLE/`.
-* Users would find it easier with a hierarchy based on `work/$CYCLE/$TASK/`.~~ DONE
+~~Ditto for items in `work/$TASK.$CYCLE/`.~~
+* ~~Users would find it easier with a hierarchy based on `work/$CYCLE/$TASK/`.~~ DONE
 
 ### Rose Integration
 
