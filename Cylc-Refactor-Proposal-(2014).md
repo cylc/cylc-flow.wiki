@@ -82,13 +82,18 @@ Current use of Pyro limits what we can do:
   * SMTP would be a useful protocol to support,
     as just about any load-balancing system on any site is able send emails out.
 
+It would also be good to have proper information coming from the server for
+client-side commands like `cylc reload`, such as a completion message or information
+about what changes were made.
+
 See also
 [#72](https://github.com/cylc/cylc/issues/72),
 [#124](https://github.com/cylc/cylc/issues/124),
 [#126](https://github.com/cylc/cylc/issues/126),
 [#537](https://github.com/cylc/cylc/issues/537),
 [#969](https://github.com/cylc/cylc/issues/969),
-[#970](https://github.com/cylc/cylc/issues/970).
+[#970](https://github.com/cylc/cylc/issues/970),
+[#1186](https://github.com/cylc/cylc/issues/1186).
 
 ### Job Submission and Management
 
