@@ -11,7 +11,7 @@ Scheduler uses a significant amount of CPU, even when it should be idle.
 E.g. When a large suite is stopping, waiting for a single job to complete,
 scheduler appears to continue to consume CPU.
 * Is it still the case?
- * **maybe not (or at least, much less so):** cylc-6 uses 6-7 times less CPU than cylc-5 in busy suites.(Ben Fitzpatrick)
+ * **less so** cylc-6 uses 6-7 times less CPU than cylc-5 in busy suites.(Ben Fitzpatrick)
 * When the suite is idle, it should use almost no CPU.
 
 See also
@@ -20,6 +20,22 @@ See also
 [#184](https://github.com/cylc/cylc/issues/184),
 [#788](https://github.com/cylc/cylc/issues/788),
 [#987](https://github.com/cylc/cylc/issues/987).
+
+#### Scheduling Algorithm
+
+Dependency matching is currently one of the main bottlenecks. Each pass through the main loop every task proxy registers its completed outputs with the "broker", then every task proxy tries to satisfy its prerequisites with the broker.  Then the broker dumps everything and we start again.
+
+Output strings are determined by the graph. They contain the generating task's ID to ensure matching prerequisites can only be satisfied by that task, but then we do the matching indiscriminately: each task queries every other task (albeit via the broker, so this doesn't scale too badly).
+
+Instead each task could query just the specific tasks that are known (from the graph) to generate the outputs its needs.  To do this, instead of task proxies holding a list of prerequisites, they could hold a dict that associates prerequisites with the IDs of outputting tasks(or perhaps the reverse); and instead of the task pool being a flat list of task proxies, it could be a dict of task proxies indexed by task ID, so that we don't have to iterate through the list to find specific tasks.
+
+#### Event-driven Scheduling
+
+Currently we continually execute the main loop in the suite daemon even if nothing is happening, although some flags are set, e.g. to indicate a task changed state, so we avoid much of the work if it's not needed.
+
+An event driven model would be more efficient: the main loop should simply look for 1) pending job messages, 2) pending user commands, and 3) wall clock (if there are clock triggered tasks). If there is no event since last time, sleep.
+
+Moreover (see reference to replacing the indiscriminate task pool model above) we should be able to determine exactly which tasks are affected by which events and thereby avoid a lot of iteration through the pool.
 
 ###  Data Model and Persistent Layer
 
