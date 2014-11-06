@@ -27,7 +27,7 @@ Dependency matching is currently one of the main bottlenecks. Each pass through 
 
 Output strings are determined by the graph. They contain the generating task's ID to ensure matching prerequisites can only be satisfied by that task, but then we do the matching indiscriminately: each task queries every other task (albeit via the broker, so this doesn't scale too badly).
 
-Instead each task could query just the specific tasks that are known (from the graph) to generate the outputs its needs.  To do this, instead of task proxies holding a list of prerequisites, they could hold a dict that associates prerequisites with the IDs of outputting tasks(or perhaps the reverse); and instead of the task pool being a flat list of task proxies, it could be a dict of task proxies indexed by task ID, so that we don't have to iterate through the list to find specific tasks.
+Instead each task could query just the specific tasks that are known (from the graph) to generate the outputs its needs.  To do this, task proxies could hold a dict that associates prerequisites with the IDs of outputting tasks(or perhaps the reverse); and the task pool could be a dict of task proxies indexed by task ID, so that we don't have to iterate through the list to find specific tasks.
 
 #### Event-driven Scheduling
 
