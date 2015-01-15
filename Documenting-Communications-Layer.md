@@ -2,7 +2,7 @@
 
 # Interfaces
 
-Two interfaces used for communicating with suite:
+Two interfaces provided via Pyro for communicating with suite:
 
 * A "command_queue" - ```from cylc.suite_cmd_interface import comqueue```
 * A "info_interface" - ```from cylc.suite_info_interface import info_interface```
@@ -11,29 +11,85 @@ Also using Pyro is a log interface via:
 
 * "log_interface" - ```from cylc.suite_log_interface import log_interface```
 
-
 The commands these work with are defined in `scheduler.py` under `def configure` which links the incoming messages with various commands, outlined below.
 
 ## Commands for retrieving info from a suite
 
-```
-        # read-only commands to expose directly to the network
-        self.info_commands = {
-                'ping suite' : self.info_ping_suite,
-                'ping task' : self.info_ping_task,
-                'suite info' : self.info_get_suite_info,
-                'task info' : self.info_get_task_info,
-                'all families' : self.info_get_all_families,
-                'triggering families' : self.info_get_triggering_families,
-                'first-parent ancestors' : self.info_get_first_parent_ancestors,
-                'first-parent descendants' : self.info_get_first_parent_descendants,
-                'graph raw' : self.info_get_graph_raw,
-                'task requisites' : self.info_get_task_requisites,
-                'get cylc version' : self.info_get_cylc_version
-                }
-```
+| Command: | ping suite |
+|:---|:---|
+| Calls:   | `info_ping_suite( self )` |
+| Returns: | `True` |
+| Notes: | |
+
+| Command: | ping task |
+|:---|:---|
+| Calls:   | `info_ping_task( self, task_id )` |
+| Returns: | `self.pool.ping_task( task_id )` |
+| Notes: | |
+
+| Command: | suite info |
+|:---|:---|
+| Calls:   | info_get_suite_info( self ) |
+| Returns: | `[ self.config.cfg['title'], user ]` |
+| Notes: | |
+
+| Command: | task info |
+|:---|:---|
+| Calls:   | `info_get_task_info( self, task_names )` |
+| Returns: | `info` |
+| Notes: | `info` is a dict with keys for each of the task names requested |
+
+| Command: | all families |
+|:---|:---|
+| Calls:   | `info_get_all_families( self, exclude_root=False )` |
+| Returns: | List of families including or excluding the "root" family |
+| Notes: | |
+
+| Command: | triggering families |
+|:---|:---|
+| Calls:   | `info_get_triggering_families( self )` |
+| Returns: | `self.config.triggering_families` |
+| Notes: | |
+
+| Command: | first-parent ancestors |
+|:---|:---|
+| Calls:   | `info_get_first_parent_ancestors( self, pruned=False )` |
+| Returns: | `deepcopy(self.config.get_first_parent_ancestors(pruned) )` |
+| Notes: | single-inheritance hierarchy based on first parents |
+
+| Command: | first-parent descendants |
+|:---|:---|
+| Calls:   | `info_get_first_parent_descendants( self )` |
+| Returns: | `deepcopy(self.config.get_first_parent_descendants())` |
+| Notes: | |
+
+| Command: | graph raw |
+|:---|:---|
+| Calls:   | `info_get_graph_raw( self, cto, ctn, group_nodes, ungroup_nodes,ungroup_recursive, group_all, ungroup_all )` |
+| Returns: | `self.config.get_graph_raw( cto, ctn, group_nodes, ungroup_nodes, ungroup_recursive, group_all, ungroup_all), self.config.suite_polling_tasks, self.config.leaves, self.config.feet ` |
+| Notes: | |
+
+| Command: | task requisites |
+|:---|:---|
+| Calls:   | `info_get_task_requisites( self, in_ids )` |
+| Returns: | `self.pool.get_task_requisites( ids )` |
+| Notes: | |
+
+| Command: | get cylc version |
+|:---|:---|
+| Calls:   | `info_get_cylc_version(self)` |
+| Returns: | `CYLC_VERSION` |
+| Notes: | |
+
 
 ## Commands for controlling the suite
+
+| Command: | |
+|:---|:---|
+| Calls:   | ` ` |
+| Returns: | ` ` |
+| Notes: | |
+
 
 ```
         # control commands to expose indirectly via a command queue
