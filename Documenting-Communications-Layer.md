@@ -15,71 +15,73 @@ The commands these work with are defined in `scheduler.py` under `def configure`
 
 ## Commands for retrieving info from a suite
 
+All of these require access to the suite passphrase. A number of them could potentially be made available as accessible by anyone e.g. "get cylc version".
+
 | Command: | ping suite |
 |:---|:---|
 | Calls:   | `info_ping_suite( self )` |
 | Returns: | `True` |
-| Notes: | |
+| Notes:   | |
 
 | Command: | ping task |
 |:---|:---|
 | Calls:   | `info_ping_task( self, task_id )` |
 | Returns: | `self.pool.ping_task( task_id )` |
-| Notes: | |
+| Notes:   | |
 
 | Command: | suite info |
 |:---|:---|
 | Calls:   | info_get_suite_info( self ) |
 | Returns: | `[ self.config.cfg['title'], user ]` |
-| Notes: | |
+| Notes:   | |
 
 | Command: | task info |
 |:---|:---|
 | Calls:   | `info_get_task_info( self, task_names )` |
 | Returns: | `info` |
-| Notes: | `info` is a dict with keys for each of the task names requested |
+| Notes:   | `info` is a dict with keys for each of the task names requested |
 
 | Command: | all families |
 |:---|:---|
 | Calls:   | `info_get_all_families( self, exclude_root=False )` |
 | Returns: | List of families including or excluding the "root" family |
-| Notes: | |
+| Notes:   | |
 
 | Command: | triggering families |
 |:---|:---|
 | Calls:   | `info_get_triggering_families( self )` |
 | Returns: | `self.config.triggering_families` |
-| Notes: | |
+| Notes:   | |
 
 | Command: | first-parent ancestors |
 |:---|:---|
 | Calls:   | `info_get_first_parent_ancestors( self, pruned=False )` |
 | Returns: | `deepcopy(self.config.get_first_parent_ancestors(pruned) )` |
-| Notes: | single-inheritance hierarchy based on first parents |
+| Notes:   | single-inheritance hierarchy based on first parents |
 
 | Command: | first-parent descendants |
 |:---|:---|
 | Calls:   | `info_get_first_parent_descendants( self )` |
 | Returns: | `deepcopy(self.config.get_first_parent_descendants())` |
-| Notes: | |
+| Notes:   | |
 
 | Command: | graph raw |
 |:---|:---|
 | Calls:   | `info_get_graph_raw( self, cto, ctn, group_nodes, ungroup_nodes,ungroup_recursive, group_all, ungroup_all )` |
 | Returns: | `self.config.get_graph_raw( cto, ctn, group_nodes, ungroup_nodes, ungroup_recursive, group_all, ungroup_all), self.config.suite_polling_tasks, self.config.leaves, self.config.feet ` |
-| Notes: | |
+| Notes:   | |
 
 | Command: | task requisites |
 |:---|:---|
 | Calls:   | `info_get_task_requisites( self, in_ids )` |
 | Returns: | `self.pool.get_task_requisites( ids )` |
-| Notes: | |
+| Notes:   | |
 
 | Command: | get cylc version |
 |:---|:---|
 | Calls:   | `info_get_cylc_version(self)` |
 | Returns: | `CYLC_VERSION` |
-| Notes: | |
+| Notes:   | |
 
 
 ## Commands for controlling the suite
@@ -88,7 +90,7 @@ The commands these work with are defined in `scheduler.py` under `def configure`
 |:---|:---|
 | Calls:   | ` ` |
 | Returns: | ` ` |
-| Notes: | |
+| Notes:   | |
 
 
 ```
