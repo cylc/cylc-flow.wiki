@@ -13,6 +13,8 @@ Also using Pyro is a log interface via:
 
 The commands these work with are defined in `scheduler.py` under `def configure` which links the incoming messages with various commands, outlined below.
 
+A command in the command_queue is processed in `scheduler.py` by `def process_command_queue( self )` which performs `name, args = queue.get(False)` to extract the command and it's arguments.
+
 ## Commands for retrieving info from a suite
 
 All of these require access to the suite passphrase. A number of them could potentially be made available as accessible by anyone e.g. "get cylc version".
