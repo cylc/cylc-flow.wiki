@@ -1,6 +1,8 @@
 # Comms Layer
 
-# Interfaces
+An outline of how the communication layer works in cylc 6.1.2.
+
+## Interfaces
 
 Two interfaces provided via Pyro for communicating with suite:
 
@@ -14,6 +16,18 @@ Also using Pyro is a log interface via:
 The commands these work with are defined in `scheduler.py` under `def configure` which links the incoming messages with various commands, outlined below.
 
 A command in the command_queue is processed in `scheduler.py` by `def process_command_queue( self )` which performs `name, args = queue.get(False)` to extract the command and it's arguments.
+
+If a piece of code wishes to interact with the suite and put entries in the queue it will first request a proxy from the pyro client, targetted at the appropriate named interface e.g.: 
+```
+    proxy = cylc_pyro_client.client( suite, pphrase, options.owner,
+            options.host, options.pyro_timeout,
+            options.port ).get_proxy( 'command-interface' )
+```
+
+Commands can then be issued using this proxy as:
+```
+    proxy.put( <COMMAND AND ARGS> )
+```
 
 ## Commands for retrieving info from a suite
 
@@ -87,6 +101,8 @@ All of these require access to the suite passphrase. A number of them could pote
 
 
 ## Commands for controlling the suite
+
+As with the info commands, these all require access to the suite passphrase.
 
 | Command: | stop cleanly |
 |:---|:---|
