@@ -4,20 +4,21 @@ An outline of how the communication layer works in cylc 6.1.2.
 
 ## Interfaces
 
-Two interfaces provided via Pyro for communicating with suite:
+Two interfaces provided are via Pyro for communicating with suite:
 
 * A "command_queue" - ```from cylc.suite_cmd_interface import comqueue```
 * A "info_interface" - ```from cylc.suite_info_interface import info_interface```
 
-Also using Pyro is a log interface via:
+Also using Pyro (for reference down the line) is a log interface via:
 
 * "log_interface" - ```from cylc.suite_log_interface import log_interface```
 
-The commands these work with are defined in `scheduler.py` under `def configure` which links the incoming messages with various commands, outlined below.
+The commands these work with are defined in `scheduler.py` under `def configure` which creates a dict defining the command names and the appropriate methods to link them to, outlined below.
 
-A command in the command_queue is processed in `scheduler.py` by `def process_command_queue( self )` which performs `name, args = queue.get(False)` to extract the command and it's arguments.
+A command in the `command_queue` is processed in `scheduler.py` by a call to `def process_command_queue( self )` which performs `name, args = queue.get(False)` to extract the command and it's arguments.
 
-If a piece of code wishes to interact with the suite and put entries in the queue it will first request a proxy from the pyro client, targetted at the appropriate named interface e.g.: 
+If a piece of code wishes to interact with the suite and put entries in the queue it will first request a proxy from the pyro client, targeted at the appropriate named interface e.g.: 
+
 ```
     proxy = cylc_pyro_client.client( suite, pphrase, options.owner,
             options.host, options.pyro_timeout,
@@ -26,7 +27,7 @@ If a piece of code wishes to interact with the suite and put entries in the queu
 
 Commands can then be issued using this proxy as:
 ```
-    proxy.put( <COMMAND AND ARGS> )
+    proxy.put( command, *args )
 ```
 
 ## Commands for retrieving info from a suite
