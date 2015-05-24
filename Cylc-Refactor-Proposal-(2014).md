@@ -2,7 +2,7 @@
 
 ### Load on Server
 
-Scheduler currently becomes inefficient when a suite has 1500+ tasks.
+Scheduler currently becomes inefficient when a suite has several thousand live task proxies (this generally corresponds to several thousand tasks in a single cycle point of the graph, with more if runahead is allowed and there are inter-cycle dependencies).
 
 Reload of a large suite can take a long time, and can use up a lot of memory.
 (Stop and restart is faster. How come?)
