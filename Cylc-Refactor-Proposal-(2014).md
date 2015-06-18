@@ -122,6 +122,8 @@ Inefficiency host selection via `rose host-select`.
 Multiple SSH and almost identical commands to submit jobs to queueing system.
 * This may create unnecessary loads to suite hosts and job hosts.
 
+See #1505.
+
 ~~Submission error output, currently goes to `log/suite/err`, can be lost in the noise.~~
 ~~Users are often puzzled when they have a submission failure.~~
 * ~~Similar issue with event hooks.~~ DONE
