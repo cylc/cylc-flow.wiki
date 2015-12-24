@@ -47,7 +47,7 @@ Hence it does not completely document the suite throughout its lifetime.
 * User interactions.
 * Changes to other items in the suite?
 
-SQLite database can be locked by a reader and can cause the suite to die.
+~~SQLite database can be locked by a reader and can cause the suite to die.~~
 
 It is not clear to users what suite items to backup in order to guarantee a good restart.
 Do we need all of these?
@@ -67,8 +67,8 @@ Current data model is difficult to serialise, because it mixes everything togeth
 
 (This also causes much unnecessary getting and setting of data throughout the logic.)
 
-Task proxies are generated classes with various layers of inheritance.
-This is undesirable and restricts names that can be given to tasks.
+~~Task proxies are generated classes with various layers of inheritance.
+This is undesirable and restricts names that can be given to tasks.~~
 
 Runtime files are not in one place.
 * It is not obvious to users what they should housekeep and/or archive.
