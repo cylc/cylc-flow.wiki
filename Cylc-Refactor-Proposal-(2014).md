@@ -11,7 +11,7 @@ Scheduler uses a significant amount of CPU, even when it should be idle.
 E.g. When a large suite is stopping, waiting for a single job to complete,
 scheduler appears to continue to consume CPU.
 * Is it still the case?
- * **less so** cylc-6 uses 6-7 times less CPU than cylc-5 in busy suites.(Ben Fitzpatrick)
+ * **less so: cylc-6 uses 6-7 times less CPU than cylc-5 in busy suites.**(Ben Fitzpatrick)
 * When the suite is idle, it should use almost no CPU.
 
 See also
