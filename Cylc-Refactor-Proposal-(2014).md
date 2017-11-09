@@ -1,5 +1,5 @@
 
-___NOTE May 2016: this page is out of date - many issues have been addressed since 2014).___
+___NOTE this page is out of date - many issues have been addressed since 2014.___
 
 ## Issues
 
