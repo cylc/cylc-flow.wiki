@@ -85,21 +85,19 @@ See also
 [#864](https://github.com/cylc/cylc/issues/864),
 [#975](https://github.com/cylc/cylc/issues/975).
 
-### Communication Layer
+### ~~Communication Layer~~
 
-API for job message, user query and command. E.g.:
-Current use of Pyro limits what we can do:
+~~API for job message, user query and command. E.g.:~~
+~~Current use of Pyro limits what we can do:~~
 * Only single passphrase authentication.
-* Once you are in, you can do everything.
-* Object RPC instead of RESTful API design.
+* ~~Once you are in, you can do everything.~~
+* ~~Object RPC instead of RESTful API design.~~
 * There is no clear API to:
-  * send job messages (except via `cylc` command).
+  * ~~send job messages (except via `cylc` command).~~
   * send user queries. (A query does not change the suite state.)
   * send user commands. (A command asks the suite to perform an action.)
-* Unable to use mainstream technology built around the HTTP
-  and other more common protocols.
-  * SMTP would be a useful protocol to support,
-    as just about any load-balancing system on any site is able send emails out.
+* ~~Unable to use mainstream technology built around the HTTP and other more common protocols.~~
+  * ~~SMTP would be a useful protocol to support, as just about any load-balancing system on any site is able send emails out.~~
 
 It would also be good to have proper information coming from the server for
 client-side commands like `cylc reload`, such as a completion message or information
@@ -117,13 +115,12 @@ See also
 
 ### Job Submission and Management
 
-Inefficiency host selection via `rose host-select`.
-* Multiple SSH commands to multiple hosts or login nodes for every job.
-* While insignificant, time adds up when we start running large number of jobs at the same time,
-  e.g. large ensembles.
+~~Inefficiency host selection via `rose host-select`.~~
+* ~~Multiple SSH commands to multiple hosts or login nodes for every job.~~
+* ~~While insignificant, time adds up when we start running large number of jobs at the same time, e.g. large ensembles.~~
 
-Multiple SSH and almost identical commands to submit jobs to queueing system.
-* This may create unnecessary loads to suite hosts and job hosts.
+~~Multiple SSH and almost identical commands to submit jobs to queueing system.~~
+* ~~This may create unnecessary loads to suite hosts and job hosts.~~
 
 See [#1505](https://github.com/cylc/cylc/issues/1505).
 
@@ -150,11 +147,11 @@ Rose provides these functionalities, which should probably be part of Cylc?
 * Suite host selection (`rose suite-run`, etc).
   * In the future, provide a way to migrate a suite to a different host,
     e.g. if current host is scheduled for a reboot in the middle of a run.
-* Job log management and event handling (`rose suite-hook`).
+* ~~Job log management and event handling (`rose suite-hook`).~~
 * Suite clean (`rose suite-clean`).
-* Locate suites on multiple hosts (`rose suite-scan`).
-  * `cylc gsummary` works, but `cylc scan` doesn't.
-  * Other relevant `cylc` commands, e.g. `gcylc` and `cylc stop` should do the same.
+* ~~Locate suites on multiple hosts (`rose suite-scan`).~~
+  * ~~`cylc gsummary` works, but `cylc scan` doesn't.~~
+  * ~~Other relevant `cylc` commands, e.g. `gcylc` and `cylc stop` should do the same.~~
 * Browser of suite logs via HTTP (Rose Bush).
   * Need a new name. What about `cylc moth` for (*Mo*nitor *T*asks via *H*TTP?)
 
