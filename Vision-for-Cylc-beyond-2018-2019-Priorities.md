@@ -71,8 +71,8 @@ Other issues:
 
 ### Flow of data
 
-Tasks should be regarded as consumers of inputs and emitters of outputs.
-Ideally, the system should calculate dependency by data flow.
+There is a requirement to represent tasks as consumers of inputs and emitters of outputs.
+Ideally, the system should be able to calculate dependency by data flow.
 
 If a downstream task is dependent on the outputs of a branched work flow,
 the system should allow the task to locate its inputs in a straightforward way.
