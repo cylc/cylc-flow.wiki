@@ -46,6 +46,10 @@ For example, we need the ability to:
 * Import different modules based on upstream or external events.
 * Pluggable sub work flows for portability, e.g. research to production, inter-compute-platform, inter-site, etc.
 
+### Workflow Representation
+
+Some workflows have now become too large to represent with `cylc graph`. As part of the requirement for modularity the representation of workflows containing sub-workflows should simplify large graphs enabling them to be represented in a more human friendly manner.
+
 ### Small tasks in parallel
 
 In the current system, an ideal task is normally defined as units that require a substantial amount of computing resource on a cluster. Each task is implemented as a job submitted to a batch scheduler (or workload manager).
