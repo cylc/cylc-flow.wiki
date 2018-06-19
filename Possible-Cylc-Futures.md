@@ -1,4 +1,8 @@
-This wiki outlines some of the topics which were discussed in June 2018 in Exeter. These are futuristic descriptions of directions the cylc scheduler potentially could take.
+This wiki outlines some of the topics which were discussed in June 2018 in Exeter.
+
+Cylc currently scales comfortably to many thousands of tasks. The suite configuration, however, does not scale so gracefully. There is a demand for a modular suite configuration but it is difficult to satisfy all of the drivers of modularity with current approaches (see the aborted PR https://github.com/cylc/cylc/pull/2311).
+
+These are descriptions of futuristic approaches I could see the cylc scheduler taking to meet the rising demands of suite scalability both from the perspective of performance but also [mainly] usability.
 
 # System Architecture
 
@@ -141,6 +145,12 @@ run in a different configuration:
 
 * The job submission module need not be loaded.
 * A different file creation module would be required.
+
+## User Presentation
+
+Sub suites represent an additional level of hierarchy in the gui representations which could be "un-grouped" in the manner families currently are or graphed independently.
+
+Another possibility would be to simplify the task status icons so that we could use colour to represent sub-suites. For motivation see the aborted PR https://github.com/cylc/cylc/pull/1932, which placed graph visualisation settings into "indicators" in the task status dot/graph-node/tree-icon.
 
 
 # Config API And Python Config API
