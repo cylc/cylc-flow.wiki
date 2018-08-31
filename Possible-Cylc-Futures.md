@@ -267,18 +267,28 @@ pattern), TaskProxies become Jobs (nodes in the Graph)).
 
 ## Graphs
 
-The new Graph object would need to be walkable in both directions, i.e. tasks
-know their prerequisites but also their postrequisites.
+At present a suite has a single graph with cycling muddled in with dependencies.
 
-Perhaps a more extreme implementation of this would see multiple graphs as
-distinct entities. Graphs could then be "driven" by a cycler or an external
-trigger opening up the opportunity for suites to respond to irregular events
-which do not fit into any current cycling model e.g. certain observations type
-workflows.
+Instead we could define graphs as standalone entities. To cycle a graph we provide
+a "driver" which repeatably "fires" off (inserts) the graph with the cycle as a
+parameter.
+
+The "driver" could be cycling, equally it could be a wall-clock trigger
+or an external event. This opens up the opportunity for suites to respond
+to irregular events which do not fit into any current cycling model e.g.
+certain observations type workflows.
+
+The cycling "driver" kicks off graphs with a cycle as a parameter, equally we
+should be able to "kick" off graphs using cylc parameters enabling subgraphs
+to be elegantly composed into parent workflows, for instance an ensemble
+workflow could be defined `ensemble(animal)`, then used in the parent graph
+`Foo >> ensemble(mammals)`.
 
 ## Events
 
-The scheduler should be able to associate events with nodes in the graph and
-propagate them through it. When an event occurs it triggers actions in the
-graph which may spawn new jobs in response. We shouldn't need to iterate over
-the task pool to evaluate prerequisites etc.
+With an event driven system we shouldn't need to iterate over the task pool to
+evaluate prerequisites etc. The graph could be something like a decision tree
+which would transform graphing events from an iteration problem as present
+(we must loop through the task pool) to a lookup / graph traversal problem
+(when an event occurs locate the associated node in the graph then follow the
+tree to find the required actions).
