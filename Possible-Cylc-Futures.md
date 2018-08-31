@@ -284,6 +284,56 @@ to be elegantly composed into parent workflows, for instance an ensemble
 workflow could be defined `ensemble(animal)`, then used in the parent graph
 `Foo >> ensemble(mammals)`.
 
+This also solves the first and last cycle problems. No longer would
+we need to write dependencies like `install_cold[^] => foo`. For instance, the
+following is an example of a type of suite we see fairly often for data processing
+where cycles are independent:
+
+```ini
+[scheduling]
+    max active cycle points = 100
+    initial cycle point = 2000
+    final cycle point = 2100
+    [[dependencies]]
+        [[[R1/^]]]
+            graph = """
+                make_something => install_cold<platform>
+            """
+        [[[P1D]]]
+            graph = """
+                install_cold<platform=a>[^] => foo => bar => baz
+                install_cold<platform=b>[^] => qux
+                bar & qux => pub
+            """
+        [[[R1/$]]]
+            graph = """
+{% for cycle in ... %}
+                qux[{{cycle}}] & bar[{{cycle}}] => post_process => tidy
+{% endfor %}
+            """
+```
+
+And here is how it could be thought of as three distinct graphs:
+
+```python
+    startup = cylc.graph(
+        make_something >> install_cold(platform)
+    )
+
+    workflow = cylc.graph(
+        foo >> bar >> baz,
+        bar & qux >> pub
+    )
+
+    wrap_up = cylc.graph(
+        post_process >> tidy
+    )
+
+    suite_graph = cylc.graph(
+        start_up >> workflow.every('P1D') >> wrap_up
+    )
+```
+
 ## Events
 
 With an event driven system we shouldn't need to iterate over the task pool to
