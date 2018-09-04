@@ -329,7 +329,7 @@ And here is how it could be thought of as three distinct graphs:
         post_process >> tidy
     )
 
-    suite_graph = cylc.graph(
+    cylc.run(
         start_up >> workflow.every('P1D') >> wrap_up
     )
 ```
