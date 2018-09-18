@@ -244,7 +244,7 @@ graph = Graph(
 )
 graph.cycle('P1D')
 
-# Inter-cycle offsetd
+# Inter-cycle offsets
 
 graph = Graph(
    foo >> bar,
@@ -273,16 +273,88 @@ Instead we could define graphs as standalone entities. To cycle a graph we provi
 a "driver" which repeatably "fires" off (inserts) the graph with the cycle as a
 parameter.
 
-The "driver" could be cycling, equally it could be a wall-clock trigger
-or an external event. This opens up the opportunity for suites to respond
-to irregular events which do not fit into any current cycling model e.g.
-certain observations type workflows.
+### Cycle Drivers
 
-The cycling "driver" kicks off graphs with a cycle as a parameter, equally we
-should be able to "kick" off graphs using cylc parameters enabling subgraphs
+The "driver" could be cycling, equally it could be a wall-clock trigger,
+a parameter or an external event.
+
+This opens up the opportunity for suites to respond to irregular events which
+do not fit into any current cycling model e.g. certain observations type
+workflows.
+
+The "driver" kicks off graphs with a provided parameter (cycle point,
+parameter, ...) enabling subgraphs
 to be elegantly composed into parent workflows, for instance an ensemble
 workflow could be defined `ensemble(animal)`, then used in the parent graph
 `Foo >> ensemble(mammals)`.
+
+### ISO8601 Vs RRULE
+
+ISO8601 recurrences aren't actually intended for our cycling purposes.
+
+In Cylc `P1D` is taken to mean "every day" whereas in ISO8601 it means a
+duration of one day.
+
+This missallignment limits the expressiveness of Cylc cycling, especially when
+it comes to irregular sequecnes.
+
+In ISO8601-2 recurrences have been introduced to the ISO8601 standard. Rather
+than developing new syntax they have opted to clumisly splice the iCal RRULE
+standard onto the end of an ISO8601 recurring duration:
+
+```
+# This defines a null time interval which repeats on the last
+# Friday of each month.
+R/P0Y/FREQ=MONTHLY;BYDAY=-1FR
+```
+
+In the Cylc context the time interval refers to the job duration which we don't
+actually want to define the part of this expression which is of interest is the
+RRULE component:
+
+```
+# Every month on the last day of the month
+FREQ=MONTHLY;BYDAY=-1FR
+```
+
+The RRULE syntax offers a superior system for cycling, sadly the syntax has a
+little to be desired, HOWEVER, there is a brilliant javascript library which
+provides a human language interface to RRULE permitting translation between
+human language and RRULE expressions:
+
+```
+RRULE: FREQ=DAILY
+Human: every day
+
+RRULE: FREQ=MONTHLY;BYDAY=-1FR
+Human: every month on the last Friday 
+
+RRULE: FREQ=YEARLY;WKST=MO;BYDAY=MO;BYMONTH=1,2,3;BYWEEKNO=2
+Human: every January, February and March on Monday in week 2
+```
+
+The human language expression is a dependable programmable interface:
+
+```python
+workflow = cylc.graph(
+    foo >> bar >> baz
+)
+
+if __name__ == '__main__':
+    cylc.run(
+        workflow.every('month on the last Friday')
+    )
+```
+
+RRULE demo: https://jakubroztocil.github.io/rrule/
+
+The human language expression does not cover 100% of RRULE but could be
+extended.
+
+`rrule.js` is based on Python's dateutil.rrule module which does not posses the
+human language interface.
+
+### Combining Graphs
 
 This also solves the first and last cycle problems. No longer would
 we need to write dependencies like `install_cold[^] => foo`. For instance, the
