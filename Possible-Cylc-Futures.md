@@ -288,6 +288,8 @@ to be elegantly composed into parent workflows, for instance an ensemble
 workflow could be defined `ensemble(animal)`, then used in the parent graph
 `Foo >> ensemble(mammals)`.
 
+Cylc doesn't actually have to have knowledge of parameters until the parametrised graph is run, it only requires the a data structure be present. This effectively means that we would be able to broadcast parameters at runtime enabling more dynamic suites which is particularly useful for post-processing type problems where products may need to be turned on or off.
+
 ### ISO8601 Vs RRULE
 
 ISO8601 recurrences aren't actually intended for our cycling purposes.
