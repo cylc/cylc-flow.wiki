@@ -204,8 +204,9 @@ Assuming option 2 (above), some possible syntax:
 ```python
 # Tasks
 foo = Task('foo')
-bar = Task('bar',
-   env={'BAR': 'pub'}
+bar = Task(
+    'bar',
+    env={'BAR': 'pub'}
 )
 
 # Dependencies
@@ -217,6 +218,7 @@ foo >> bar
 foo.state['fail'] >> bar
 
 # Parameters
+# (provide a framework for implicitly looping, better than for loops)
 num = Param('num', range(10))
 
 baz = TaskArray('baz', num)
@@ -237,7 +239,6 @@ bol = TaskArray('bol', num
 foo >> bol
 
 # Cycling (somewhat tricker, a simple option)
-
 graph = Graph(
    foo >> bar,
    bar >> baz
@@ -245,13 +246,40 @@ graph = Graph(
 graph.cycle('P1D')
 
 # Inter-cycle offsets
-
 graph = Graph(
    foo >> bar,
    bar('-PT1H') >> baz
 )
 ```
 
+## Python Environment
+
+For portability suite writers are going to require some control over their suite environment (the environment Cylc uses to generate the suite as opposed to task execution environment).
+
+```python
+import cylc
+import pandas
+import pytest
+
+case_studies = pandas.DataFrame(
+    # ...
+)
+
+def gen_graph(study):
+    # ...
+
+@pytest.mark.parameterize(...)
+def test_gen_graph():
+    # ...
+
+cylc.run(
+    gen_graph(case_study)
+    for case_study in case_studies
+)
+
+```
+
+So it might become a common pattern for suites to have their own `setup.py` file. We may need to think about if cylc should / how cylc could be involved with suite packaging particularly with hierarchical suites.
 
 # Event Driven Scheduler
 
