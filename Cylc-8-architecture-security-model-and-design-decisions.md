@@ -99,3 +99,14 @@ The precise mechanics for authorization are still under development.
 - if a workflow is started manually, but in an equivalent way to the UI Server's starting them, does the "contact" file have to be registered with the UI server in some way or will it just scan over the equivalent of ~/cylc-run/*/ looking for contact files? (Is this how it will find stopped suites? Can we therefore just delete/move old ones when we don't want those suites to show up as existing and stopped?))
 - how are command-line level interactions managed?
 
+## Note
+
+ ) I guess a couple of points for UI Server justification (?):
+
+Serves the WUI, one per user (instead of Cylc7's one per workflow scheduler).
+By not modifying hub to serve the UI, we avoid having to maintain our own Jupyterhub. And/Or, instead of Hub/central-UIS, allows for the WFS sync & WUI load to be divided by user and delegated to multiple other machines.
+Isolates workflow schedulers from WUI load.
+Open to criticism on these points .. But just trying to further rationalise our choice of
+
+not centralising the UIS with the hub and have each WFS authenticate directly with it..
+OR not decentralising the UIS by having each WFS authenticate directly with the hub and each serve a WUI..
