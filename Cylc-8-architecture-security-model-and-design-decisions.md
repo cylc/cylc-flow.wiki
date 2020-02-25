@@ -101,7 +101,9 @@ The precise mechanics for authorization are still under development.
 
 ## Note
 
- ) I guess a couple of points for UI Server justification (?):
+### 1.
+
+I guess a couple of points for UI Server justification (?):
 
 Serves the WUI, one per user (instead of Cylc7's one per workflow scheduler).
 By not modifying hub to serve the UI, we avoid having to maintain our own Jupyterhub. And/Or, instead of Hub/central-UIS, allows for the WFS sync & WUI load to be divided by user and delegated to multiple other machines.
@@ -110,3 +112,9 @@ Open to criticism on these points .. But just trying to further rationalise our 
 
 not centralising the UIS with the hub and have each WFS authenticate directly with it..
 OR not decentralising the UIS by having each WFS authenticate directly with the hub and each serve a WUI..
+
+### 2.
+
+Here's a big one: the UI Server must be able to see the filesystem where the workflows reside in order to present (e.g.) stopped suites and historical data. The hub can be remote from there.
+Note this nixes the workflow's serving their own UIs too.  At cylc-7 we could do that because the GUIs can see the filesystem.
+(A scheduler can't serve its own UI if it is not running...)
