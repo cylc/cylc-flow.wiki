@@ -82,8 +82,6 @@ Since the integration test battery changes the scaffolding required to run a sui
 
 This opens the door to providing alternative `cylc run` clients for cases where the conventional interface is not perfectly aligned.
 
-### Test Suites and Alternative `cylc run` Clients
-
 Currently `rose stem` is used for many purposes and there are projects which generate Cylc test suites for similar purposes.
 
 Most testing frameworks have a similar interface when run, you see a list of tests being run, and when the complete, a passed/failed notice. Rose/Cylc, however, run a server (likely remotely) and provide the ability to launch a GUI. For test suites this is a little clunky, a simple `cylc run` client could easily be written which provides a much nicer interface to the underlying Cylc infrastructure for this niche usage.
