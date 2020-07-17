@@ -369,8 +369,15 @@ RRULE component:
 FREQ=MONTHLY;BYDAY=-1FR
 ```
 
-The RRULE syntax offers a superior system for cycling, sadly the syntax has a
-little to be desired, HOWEVER, there is a brilliant javascript library which
+RRULE came from Apple via ICal but is now an RFC and has become the universal
+standard for calendar scheduling, I've not yet come across a scheduling requirement
+which cannot be expressed in RRULE, the
+[advanced cycling](https://github.com/cylc/cylc-flow/issues/2398)
+issue in cylc-flow tracks scheduling requirements which have been provided
+by users but which ISO8601 cannot provide a solution to.
+
+The RRULE syntax offers a superior system for cycling, sadly the syntax is a
+little clunky, HOWEVER, there is a brilliant javascript library which
 provides a human language interface to RRULE permitting translation between
 human language and RRULE expressions:
 
@@ -401,10 +408,10 @@ if __name__ == '__main__':
 RRULE demo: https://jakubroztocil.github.io/rrule/
 
 The human language expression does not cover 100% of RRULE but could be
-extended.
+extended. Looks like there may have been attempts in other languages too.
 
-`rrule.js` is based on Python's dateutil.rrule module which does not posses the
-human language interface.
+`rrule.js` is based on Python's dateutil.rrule module which, sadly does
+not posses the human language interface.
 
 ### Combining Graphs
 
