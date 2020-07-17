@@ -76,6 +76,20 @@ This means that we remove the requirement to iterate over the task-pool and no l
 
 This queue-like interface could be implemented using ZMQ using the pub/sub pattern or something similar, this would enable us to expose these queues both internally (via inproc comms) and externally (via tcp) which opens up the door to efficient low-latency inter-suite communication of task events and provides an interface for sub suites (both within and separate from the parent suite process).
 
+## Alternative Run Clients
+
+Since the integration test battery changes the scaffolding required to run a suite has reduced dramatically meaning that one can now write a `cylc run` client with just a few lines of Python.
+
+This opens the door to providing alternative `cylc run` clients for cases where the conventional interface is not perfectly aligned.
+
+### Test Suites and Alternative `cylc run` Clients
+
+Currently `rose stem` is used for many purposes and there are projects which generate Cylc test suites for similar purposes.
+
+Most testing frameworks have a similar interface when run, you see a list of tests being run, and when the complete, a passed/failed notice. Rose/Cylc, however, run a server (likely remotely) and provide the ability to launch a GUI. For test suites this is a little clunky, a simple `cylc run` client could easily be written which provides a much nicer interface to the underlying Cylc infrastructure for this niche usage.
+
+There may be other uses too, for example make-type problems.
+
 # Hierarchical Suites
 
 An Advanced (though fairly simple) model for providing 
