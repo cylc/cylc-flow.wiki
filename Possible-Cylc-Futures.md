@@ -66,6 +66,16 @@ on demand.
 
 ![](https://user-images.githubusercontent.com/16705946/41590878-0a3e58e2-73b0-11e8-8f8a-62ad790a7bc9.png)
 
+## Hybrid Kernel
+
+We break apart our monolithic main loop into multiple asynchronous parts which are coupled together with a queue-like interface.
+
+For example when we detect that a task has changed state a task event should be pushed to the task event queue. Multiple sub-systems may then consume this task event, for example, the publisher, a persistent kafka client and the scheduling engine.
+
+This means that we remove the requirement to iterate over the task-pool and no longer require `while: true; sleep` loops to respond to changes which brings major efficiency and responsiveness improvements.
+
+This queue-like interface could be implemented using ZMQ using the pub/sub pattern or something similar, this would enable us to expose these queues both internally (via inproc comms) and externally (via tcp) which opens up the door to efficient low-latency inter-suite communication of task events and provides an interface for sub suites (both within and separate from the parent suite process).
+
 # Hierarchical Suites
 
 An Advanced (though fairly simple) model for providing 
