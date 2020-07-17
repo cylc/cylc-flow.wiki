@@ -413,6 +413,13 @@ extended. Looks like there may have been attempts in other languages too.
 `rrule.js` is based on Python's dateutil.rrule module which, sadly does
 not posses the human language interface.
 
+[edit] looks like the coverage might be increasing [soon](https://github.com/jakubroztocil/rrule/pull/388)
+adding support for expressions like this.
+
+```
+every day at 9:00, 9:30, 11:00 and 11:30 => RRULE:FREQ=DAILY;BYHOUR=9,11;BYMINUTE=0,30
+```
+
 ### Combining Graphs
 
 This also solves the first and last cycle problems. No longer would
