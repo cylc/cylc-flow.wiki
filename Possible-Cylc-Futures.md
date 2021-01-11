@@ -276,6 +276,11 @@ graph = Graph(
 
 ## Python Environment
 
+> **Update:** Propose supporting poetry or pipenv via a plugin
+> to install scheduler environment dependencies (potentially
+> including other Cylc plugins)
+> https://github.com/cylc/cylc-flow/issues/3780
+
 For portability suite writers are going to require some control over their suite environment (the environment Cylc uses to generate the suite as opposed to task execution environment).
 
 ```python
