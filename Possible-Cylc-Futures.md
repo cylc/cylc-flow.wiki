@@ -485,3 +485,17 @@ which would transform graphing events from an iteration problem as present
 (we must loop through the task pool) to a lookup / graph traversal problem
 (when an event occurs locate the associated node in the graph then follow the
 tree to find the required actions).
+
+Event queues could serve as the interfaces between different kernel components
+(e.g. job submission, cycling driver, db writes) allowing them to work out of
+lock-step with the scheduling main-loop for faster response.
+
+By exposing these event queues on the network interface it will be possible to
+run sub-suites which interface with each other at the kernel-level, sharing
+task/job state changes as small chatty updates.
+
+This approach would also simplify the design of the kernel components by
+preventing logic tendrils from one system working their way into another.
+Testing would become simpler as kernel components could be tested individually,
+a components response to impossible-to-simulate system environment could be
+easily evaluated by passing in a sequence of mocked events.
