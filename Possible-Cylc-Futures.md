@@ -154,6 +154,60 @@ commands. Possible frames:
    * Python Frame (sensible)
    * Bash Frame (possible)
 
+### CLI "Frame"
+
+The CLI frame would be the current approach.
+
+A Python job script would remove Bash as a functional dependency of Cylc
+
+* Removes Bash as a functional dependency of Cylc.
+* Gets rid of signal trapping, subshells, bg procs and all the nasty stuff.
+* Means we can keep a single Cylc client open for the duration of the job.
+  * All `cylc message` commands can go through this removing the issue of making and breaking connections for each command.
+  * Could potentially intercept `cylc` commands called within the user script (by putting a zmq intermediary in the `$PATH`) to use the same client for these too.
+  * This would make the "many outputs for one task" use cases much more efficient (e.g. outputs for model timesteps)
+* Allows the user to specify the shell to run commands in.
+
+### Python Frame
+
+Cylc tasks would be Python functions.
+
+I.E. this "CLI" frame workflow:
+
+```python
+one = cylc.task(
+    script='''
+        python -c '
+        def one(): ...
+        '
+    '''
+)
+
+two = cylc.task(
+    script='''
+        python -c '
+        def two(): ...
+        '
+    '''
+)
+
+with cylc.run():
+    one >> two
+```
+
+Would be effectively equivalent to this "Python" frame workflow:
+
+```python
+@cylc.task
+def one(): ...
+
+@cylc.task
+def two(): ...
+
+with cylc.run():
+    one >> two
+```
+
 ## Sub Suite Execution/Composition
 
 The simplest way to handle sub suites is to compose them into the parent suite.
